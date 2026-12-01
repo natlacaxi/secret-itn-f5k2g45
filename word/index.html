@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="talco-garde.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TalcoWord — Générateur de fautes & correcteur</title>
+<meta name="description" content="TalcoWord génère toutes les fautes de frappe et d'orthographe imaginables d'un mot ou d'une phrase, et corrige vos textes. Par TalcoAdministration.">
+<meta name="author" content="TalcoAdministration">
+<meta name="build" content="5.0.0-202611180843">
+<meta name="theme-color" content="#0b0715">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://natlacaxi.github.io/word/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TalcoWord">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TalcoWord">
+<meta property="og:url" content="https://natlacaxi.github.io/word/">
+<meta property="og:title" content="TalcoWord">
+<meta property="og:description" content="Générateur de fautes de frappe et d'orthographe + correcteur de texte.">
+<meta property="og:image" content="https://natlacaxi.github.io/word/icon-512.png">
+<link rel="stylesheet" href="css/index-01.css">
+<link rel="stylesheet" href="css/index-02.css">
+<link rel="stylesheet" href="css/index-03.css">
+<link rel="stylesheet" href="css/index-04.css">
+<link rel="stylesheet" href="css/index-05.css">
+<link rel="stylesheet" href="css/index-06.css">
+<link rel="stylesheet" href="css/index-07.css">
+<link rel="stylesheet" href="css/index-08.css">
+<link rel="stylesheet" href="css/index-09.css">
+<link rel="stylesheet" href="css/index-10.css">
+<link rel="stylesheet" href="css/index-11.css">
+<link rel="stylesheet" href="css/index-12.css">
+<link rel="stylesheet" href="css/index-13.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><canvas id="stars"></canvas></div>
+
+<div class="wrap">
+  <header>
+    <img class="logo" src="icon.svg" alt="" width="48" height="48">
+    <div>
+      <h1>Talco<span>Word</span></h1>
+      <div class="sub">Fautes en tout genre &amp; correction de texte</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn sm ico" data-go="historique" type="button" aria-label="Historique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/></svg></button>
+    <button class="btn sm ico" id="gear" type="button" aria-label="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></button>
+    <button class="btn sm pri" id="install" hidden>Installer</button>
+    <span class="pill" id="net"><i class="dot"></i><span id="netTx">En ligne</span></span>
+  </header>
+
+  <!-- ===== ACCUEIL ===== -->
+  <section class="panel on" id="p-accueil">
+    <div class="lhero">
+      <span class="chip-new"><i></i>Nouveau · version 5</span>
+      <h2 class="mega"><span class="mw" style="--w:0">Les</span> <span class="mw" style="--w:1">fautes,</span><br><span class="mw g" style="--w:2">dans</span> <span class="mw g" style="--w:3">tous</span> <span class="mw g" style="--w:4">leurs</span> <span class="mw g" style="--w:5">états.</span></h2>
+      <p class="lead">Générez des milliers de fautes de frappe et d'orthographe, corrigez vos textes, transcrivez votre voix, abîmez un paragraphe entier ou jouez au quiz de l'orthographe. Gratuit, rapide, et tout reste dans votre navigateur.</p>
+      <div class="row cta">
+        <button class="btn pri big" data-go="generer" type="button">Générer des fautes</button>
+        <button class="btn big" data-go="corriger" type="button">Corriger un texte</button>
+        <button class="btn big" id="hinstall" type="button" hidden>Installer l'application</button>
+      </div>
+      <ul class="trust"><li>Sans compte</li><li>Sans publicité</li><li>Fonctionne hors ligne</li><li>Vos textes restent chez vous</li></ul>
+    </div>
+
+    <div class="card demo rv">
+      <div class="demo-top"><i class="dotr"></i><i class="dotr y"></i><i class="dotr g"></i><b>Démo en direct</b><span class="spacer"></span><span class="pill"><span id="dcat">frappe clavier</span></span></div>
+      <input type="text" id="dmo" value="bonjour" maxlength="40" aria-label="Mot à tester" autocomplete="off" spellcheck="false">
+      <div class="dcloud" id="dcloud" aria-hidden="true"></div>
+      <div class="row">
+        <span class="stat"><b id="dcount">0</b> variantes possibles</span>
+        <span class="spacer"></span>
+        <button class="btn sm pri" id="dgo" type="button">Voir toutes les variantes</button>
+      </div>
+    </div>
+
+    <div class="statrow rv">
+      <div class="bigstat"><b data-stat="rules">0</b><span>règles phonétiques</span></div>
+      <div class="bigstat"><b data-stat="common">0</b><span>fautes courantes connues</span></div>
+      <div class="bigstat"><b data-stat="max">0</b><span>variantes max. par mot</span></div>
+      <div class="bigstat"><b data-stat="hist">0</b><span>entrées dans votre historique</span></div>
+    </div>
+
+    <h3 class="sec rv">Tout ce qu'il faut. <span class="g">Au même endroit.</span></h3>
+    <div class="bento">
+      <button class="tile t-gen rv" data-go="generer" type="button">
+        <h4>Générateur de fautes</h4><p>Frappe AZERTY ou QWERTY, phonétique, accents, casse, espaces… jusqu'à 50 000 variantes par mot, en 3 niveaux de chaos.</p>
+        <div class="typer"><span id="typer"></span><i class="caret"></i></div>
+      </button>
+      <button class="tile t-cor rv" data-go="corriger" type="button">
+        <h4>Correcteur</h4><p>Frappe, orthographe, grammaire, ponctuation. Comparaison mot à mot.</p>
+        <div class="fixdemo"><s>dnas</s><b>dans</b><s>jai</s><b>j'ai</b><s>tres</s><b>très</b></div>
+      </button>
+      <button class="tile t-tra rv" data-go="transcrire" type="button">
+        <h4>Transcription audio</h4><p>Micro ou fichier mp3 : la voix devient du texte, avec horodatage et export .srt.</p>
+        <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </button>
+      <button class="tile t-out rv" data-go="outils" type="button">
+        <h4>Boîte à outils</h4><p>Abîmer un texte, convertir la casse, Morse, Base64, slug, tri, statistiques…</p>
+        <div class="tags"><span>MAJUSCULES</span><span>camelCase</span><span>Morse</span><span>Base64</span><span>ROT13</span><span>slug</span><span>tri A→Z</span></div>
+      </button>
+      <button class="tile t-quiz rv" data-go="outils" type="button">
+        <h4>Quiz orthographe</h4><p>10 questions, chrono, séries et record personnel.</p>
+        <div class="score"><b>10</b><span>/ 10</span></div>
+      </button>
+      <button class="tile t-prv rv" data-go="historique" type="button">
+        <h4>Historique privé</h4><p>Gardé uniquement dans votre navigateur, avec votre accord.</p>
+        <div class="lock"></div>
+      </button>
+      <button class="tile t-pwa rv" id="tilepwa" type="button">
+        <h4>Application installable</h4><p>Ajoutez TalcoWord à l'écran d'accueil : plein écran, rapide, utilisable hors ligne.</p>
+        <div class="phone"><i></i><i></i><i></i></div>
+      </button>
+      <button class="tile t-pal rv" data-go="accueil" id="tilepal" type="button">
+        <h4>5 palettes</h4><p>Aurore, Sunset, Océan, Forêt, Nuit.</p>
+        <div class="pals"><i style="--c1:#8b5cf6;--c2:#c084fc"></i><i style="--c1:#f97316;--c2:#ec4899"></i><i style="--c1:#3b82f6;--c2:#22d3ee"></i><i style="--c1:#10b981;--c2:#a3e635"></i><i style="--c1:#6366f1;--c2:#d946ef"></i></div>
+      </button>
+    </div>
+
+    <div class="card ba rv">
+      <h2>Avant / Après</h2>
+      <p class="hint">Faites glisser le curseur : le texte se corrige au fur et à mesure.</p>
+      <div class="batext" id="batext" aria-live="polite"></div>
+      <input type="range" id="barange" min="0" max="100" value="0" step="1" aria-label="Avancement de la correction">
+    </div>
+
+    <h3 class="sec rv">Comment ça marche</h3>
+    <div class="steps">
+      <div class="step rv"><b>1</b><h4>Écrivez ou dictez</h4><p>Un mot, une phrase, un texte, ou un fichier audio.</p></div>
+      <div class="step rv"><b>2</b><h4>Laissez faire</h4><p>Moteur local : instantané, sans envoyer vos mots (sauf correction en ligne, optionnelle).</p></div>
+      <div class="step rv"><b>3</b><h4>Copiez, exportez</h4><p>.txt, .csv, .json, .srt, regex, ou envoyez vers un autre outil.</p></div>
+    </div>
+
+    <h3 class="sec rv">Questions fréquentes</h3>
+    <div class="faq rv">
+      <details><summary>TalcoWord est-il gratuit ?</summary><p>Oui, entièrement. Pas de compte, pas d'abonnement, pas de publicité.</p></details>
+      <details><summary>Mes textes sont-ils envoyés quelque part ?</summary><p>Le générateur, les outils, le quiz et la transcription « Précis » tournent dans votre navigateur. Seule la correction « en ligne » (désactivable) envoie le texte à LanguageTool, et la dictée « Instantanée » utilise le service vocal de votre navigateur.</p></details>
+      <details><summary>Ça marche sans internet ?</summary><p>Oui une fois l'application chargée : générateur, outils, quiz, correction de base et historique. La correction avancée et le téléchargement initial du modèle de transcription demandent une connexion.</p></details>
+      <details><summary>Quelle est la précision de la transcription ?</summary><p>Elle repose sur Whisper (modèles Tiny, Base, Small). Plus le modèle est grand, plus c'est précis, mais plus c'est lent. Base est un bon compromis.</p></details>
+      <details><summary>Comment installer l'application ?</summary><p>Sur Chrome, Edge ou Android : bouton « Installer ». Sur iPhone/iPad : Partager puis « Sur l'écran d'accueil ».</p></details>
+      <details><summary>Le site ne se met pas à jour, que faire ?</summary><p>Ouvrez les Réglages (icône engrenage) puis « Forcer la mise à jour ». Le numéro de version est affiché en bas de page.</p></details>
+    </div>
+
+    <div class="card cta-end rv">
+      <h2>Prêt à casser des mots ?</h2>
+      <p class="hint">Essayez le générateur, ou lancez-vous dans le quiz.</p>
+      <div class="row" style="justify-content:center"><button class="btn pri big" data-go="generer" type="button">Commencer</button><button class="btn big" data-go="outils" type="button">Jouer au quiz</button></div>
+    </div>
+  </section>
+
+
+  <!-- ===== GÉNÉRER ===== -->
+  <section class="panel" id="p-generer">
+    <h2 class="hero"><span class="w" style="--w:0">Casser</span> <span class="w" style="--w:1">un</span> <span class="w" style="--w:2">mot</span> <span class="w" style="--w:3">de</span> <span class="w g" style="--w:4">mille</span> <span class="w g" style="--w:5">façons.</span></h2>
+    <div class="card">
+      <h2>Un mot ou une phrase</h2>
+      <p class="hint">Toutes les fautes possibles : frappe sur clavier AZERTY, phonétique, orthographe, accents, casse, espaces… jusqu'à l'impossible.</p>
+      <form class="row" id="gform" autocomplete="off">
+        <input class="grow" type="text" id="gin" placeholder="ex : bonjour, ou : Où est le chat ?" maxlength="300" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <button class="btn pri" type="submit">Générer</button>
+      </form>
+      <div class="opts">
+        <label class="chk">Niveau 1 · une faute <input type="checkbox" id="l1" checked></label>
+        <label class="chk">Niveau 2 · deux fautes <input type="checkbox" id="l2" checked></label>
+        <label class="chk">Niveau 3 · chaos <input type="checkbox" id="l3" checked></label>
+      </div>
+      <div class="row kb"><span class="hint" style="margin:0">Clavier</span>
+        <div class="mseg" id="gkb" style="--n:2;--i:0"><i class="mt"></i><button type="button" data-v="azerty" class="on">AZERTY</button><button type="button" data-v="qwerty">QWERTY</button></div></div>
+      <label class="l" for="gmax">Nombre maximum de variantes <output id="gmaxv">5 000</output></label>
+      <input type="range" id="gmax" min="0" max="6" step="1" value="3" aria-label="Nombre maximum de variantes">
+    </div>
+
+    <div class="card" id="gres" hidden>
+      <div class="stats">
+        <span class="stat"><b id="gcount">0</b> variantes</span>
+        <span class="stat" id="gtime"></span>
+        <span class="spacer"></span>
+        <button class="btn sm" id="gcopy">Tout copier</button>
+        <button class="btn sm" id="gtxt">.txt</button>
+        <button class="btn sm" id="gcsv">.csv</button>
+        <button class="btn sm" id="gjson">.json</button>
+        <button class="btn sm" id="grx" title="Copier sous forme d'expression régulière">Regex</button>
+        <button class="btn sm ico" id="gshuf" type="button" title="Rebattre les variantes" aria-label="Rebattre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="9" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="9" cy="15" r=".8"/><circle cx="15" cy="15" r=".8"/></svg></button>
+      </div>
+      <input type="search" id="gfilter" placeholder="Filtrer les résultats…" aria-label="Filtrer">
+      <div class="chips" id="gcats"></div>
+      <div class="grid" id="ggrid"></div>
+      <button class="btn more" id="gmore" hidden>Afficher plus</button>
+      <div class="empty" id="gempty" hidden>Aucun résultat pour ce filtre.</div>
+      <p class="note">Touchez une variante pour la copier.</p>
+    </div>
+  </section>
+
+  <!-- ===== CORRIGER ===== -->
+  <section class="panel" id="p-corriger">
+    <h2 class="hero"><span class="w" style="--w:0">Des</span> <span class="w" style="--w:1">textes</span> <span class="w" style="--w:2">sans</span> <span class="w g" style="--w:3">aucune</span> <span class="w g" style="--w:4">faute.</span></h2>
+    <div class="card">
+      <h2>Votre texte</h2>
+      <p class="hint">Collez un texte : fautes de frappe, d'orthographe, de grammaire, espaces et ponctuation sont corrigés.</p>
+      <textarea id="cin" placeholder="Collez ou écrivez votre texte ici…" spellcheck="true" lang="fr"></textarea>
+      <div class="row tools">
+        <button class="btn sm" id="cmic" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg> Dicter</button>
+        <label class="btn sm" for="cfile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/></svg> Importer<input type="file" id="cfile" accept=".txt,.md,.text,text/plain" hidden></label>
+        <span class="spacer"></span><span class="pill" id="cstats">0 mot</span>
+      </div>
+      <label class="l" for="cfs">Taille du texte <output id="cfsv">17 px</output></label>
+      <input type="range" id="cfs" min="13" max="28" step="1" value="17" aria-label="Taille du texte">
+      <div class="row" style="margin-top:10px">
+        <select id="clang" style="width:auto;min-width:160px" aria-label="Langue">
+          <option value="fr">Français</option>
+          <option value="en-US">English</option>
+          <option value="auto">Détection auto</option>
+        </select>
+        <span class="spacer"></span>
+        <button class="btn" id="cpaste">Coller</button>
+        <button class="btn" id="cclear">Effacer</button>
+        <button class="btn pri" id="cgo">Corriger</button>
+      </div>
+      <div class="opts">
+        <label class="chk">Majuscules de phrase <input type="checkbox" id="oCaps" checked></label>
+        <label class="chk">Style &amp; répétitions <input type="checkbox" id="oStyle"></label>
+        <label class="chk">Apostrophes courbes ’ <input type="checkbox" id="oApos"></label>
+        <label class="chk">Espaces insécables (typo FR) <input type="checkbox" id="oNbsp"></label>
+        <label class="chk">Correction en ligne <input type="checkbox" id="oOnline" checked></label>
+        <label class="chk">Correction en direct (règles locales) <input type="checkbox" id="oLive"></label>
+      </div>
+      <p class="note">En mode « en ligne », le texte est envoyé à LanguageTool (api.languagetool.org) pour la correction. Désactivez pour rester 100 % local (règles de base uniquement).</p>
+    </div>
+
+    <div class="card" id="cres" hidden>
+      <div class="row" style="margin-bottom:12px">
+        <h2 style="margin:0">Texte corrigé <span class="badge" id="cbadge"></span></h2>
+        <span class="spacer"></span>
+        <button class="btn sm" id="ccopy">Copier</button>
+        <button class="btn sm" id="cspeak" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg> Écouter</button>
+        <button class="btn sm" id="cshare" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg> Partager</button>
+        <button class="btn sm" id="ctxt" type="button">.txt</button>
+        <button class="btn sm" id="creplace">Remplacer l'original</button>
+      </div>
+      <div class="mseg" id="cview" style="--n:2;--i:0;margin-bottom:12px"><i class="mt"></i><button type="button" data-v="fixed" class="on">Corrigé</button><button type="button" data-v="diff">Comparer</button></div>
+      <div class="out" id="cout"></div>
+      <p class="note" id="cdelta"></p>
+      <h2 style="margin-top:18px" id="clogt"></h2>
+      <ul class="log" id="clog"></ul>
+    </div>
+  </section>
+
+  <!-- ===== TRANSCRIRE ===== -->
+  <section class="panel" id="p-transcrire">
+    <h2 class="hero"><span class="w" style="--w:0">Votre</span> <span class="w" style="--w:1">voix,</span> <span class="w g" style="--w:2">en</span> <span class="w g" style="--w:3">texte.</span></h2>
+    <div class="card">
+      <h2>Source audio</h2>
+      <p class="hint">Dictez au micro ou importez un enregistrement (mp3, m4a, wav, ogg, mp4…). Le mode « Précis » utilise Whisper directement dans votre navigateur : l'audio n'est envoyé nulle part.</p>
+      <div class="row">
+        <div class="mseg" id="tsrc" style="--n:2;--i:0"><i class="mt"></i><button type="button" data-v="mic" class="on">Micro</button><button type="button" data-v="file">Fichier audio</button></div>
+        <div class="mseg" id="teng" style="--n:2;--i:1"><i class="mt"></i><button type="button" data-v="instant">Instantané</button><button type="button" data-v="whisper" class="on">Précis (Whisper)</button></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <select id="tlang" style="width:auto;min-width:150px" aria-label="Langue parlée"><option value="fr">Français</option><option value="en">English</option><option value="auto">Détection auto</option></select>
+        <select id="tmodel" style="width:auto;min-width:230px" aria-label="Modèle"><option value="Xenova/whisper-tiny">Tiny · ≈ 40 Mo · rapide</option><option value="Xenova/whisper-base" selected>Base · ≈ 75 Mo · recommandé</option><option value="Xenova/whisper-small">Small · ≈ 250 Mo · très précis, lent</option></select>
+      </div>
+
+      <div class="tmic" id="tmicbox">
+        <button class="recbtn" id="trec" type="button" aria-label="Démarrer ou arrêter l'enregistrement"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+        <div class="ttime" id="ttime">00:00</div>
+        <div class="thint" id="tstate">Appuyez pour enregistrer</div>
+      </div>
+
+      <div id="tfilebox" hidden>
+        <label class="dropz" for="tfile" id="tdrop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg><b>Déposez un fichier audio ici</b><span>ou touchez pour en choisir un</span></label>
+        <input type="file" id="tfile" accept="audio/*,video/*,.m4a,.mp3,.wav,.ogg,.opus,.webm,.mp4,.aac,.flac" hidden>
+      </div>
+      <div class="tinfo" id="tinfo" hidden></div>
+      <audio id="tplayer" controls hidden></audio>
+
+      <div class="tprog" id="tprog" hidden><div class="bar"><i id="tbar"></i></div><div class="msg" id="tmsg"></div></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn pri" id="tgo" type="button" hidden>Transcrire</button>
+        <button class="btn" id="tcancel" type="button" hidden>Annuler</button>
+      </div>
+      <p class="note">Première utilisation du mode « Précis » : le modèle se télécharge une fois (connexion requise), puis fonctionne hors ligne. Le mode « Instantané » utilise le service vocal de votre navigateur (Chrome, Edge, Safari) et peut envoyer l'audio à son éditeur.</p>
+    </div>
+
+    <div class="card" id="tres" hidden>
+      <div class="row" style="margin-bottom:12px">
+        <h2 style="margin:0">Transcription <span class="badge" id="tbadge"></span></h2>
+        <span class="spacer"></span>
+        <button class="btn sm" id="tcopy" type="button">Copier</button>
+        <button class="btn sm" id="tcorr" type="button">Corriger →</button>
+      </div>
+      <textarea id="tout" placeholder="Le texte apparaît ici…" spellcheck="true" style="min-height:230px"></textarea>
+      <div class="row" style="margin-top:12px">
+        <label class="chk">Horodatage <input type="checkbox" id="tts"></label>
+        <span class="spacer"></span>
+        <button class="btn sm" id="ttxt" type="button">.txt</button>
+        <button class="btn sm" id="tsrt" type="button">.srt</button>
+        <button class="btn sm dng" id="tclear" type="button">Effacer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HISTORIQUE ===== -->
+  <!-- ===== OUTILS ===== -->
+  <section class="panel" id="p-outils">
+    <div class="card">
+      <div class="mseg" id="otab" style="--n:3;--i:0;margin-bottom:6px"><i class="mt"></i><button type="button" data-v="abimer" class="on">Abîmer</button><button type="button" data-v="boite">Boîte à outils</button><button type="button" data-v="quiz">Quiz</button></div>
+    </div>
+
+    <div class="card" id="o-abimer">
+      <h2>Abîmer un texte</h2>
+      <p class="hint">Collez un paragraphe : TalcoWord y glisse des fautes réalistes.</p>
+      <textarea id="ain" rows="5" spellcheck="false" placeholder="Bonjour, je voudrais un renseignement sur votre offre…">Bonjour, je voudrais un renseignement sur votre offre. Je vous remercie par avance pour votre réponse.</textarea>
+      <label class="l" for="arate">Intensité <output id="aratev">30 %</output></label>
+      <input type="range" id="arate" min="5" max="100" step="5" value="30">
+      <div class="opts" id="acats"></div>
+      <div class="row" style="margin-top:12px"><button class="btn pri" id="ago" type="button">Abîmer</button><button class="btn" id="ashuf" type="button">Autre version</button></div>
+      <div class="out" id="aout" hidden></div>
+      <div class="row" id="abar" hidden style="margin-top:10px"><span class="stat"><b id="ahits">0</b> mots abîmés</span><span class="spacer"></span><button class="btn sm" id="acopy" type="button">Copier</button><button class="btn sm" id="ato" type="button">Envoyer au correcteur</button></div>
+    </div>
+
+    <div class="card" id="o-boite" hidden>
+      <h2>Boîte à outils</h2>
+      <p class="hint">Choisissez une transformation : elle s'applique tout de suite au texte.</p>
+      <textarea id="bin" rows="5" spellcheck="false" placeholder="Votre texte ici…"></textarea>
+      <div class="tgrid" id="bgrid"></div>
+      <h3 class="l">Résultat</h3>
+      <textarea id="bout" rows="5" readonly spellcheck="false"></textarea>
+      <div class="row" style="margin-top:10px"><span class="stat" id="bstat"></span><span class="spacer"></span><button class="btn sm" id="bswap" type="button">Utiliser comme source</button><button class="btn sm pri" id="bcopy" type="button">Copier</button></div>
+    </div>
+
+    <div class="card" id="o-quiz" hidden>
+      <h2>Quiz d'orthographe</h2>
+      <div id="qhome">
+        <p class="hint">Trouvez le mot correctement écrit parmi 4 propositions. 10 questions, chrono, séries.</p>
+        <div class="mseg" id="qlvl" style="--n:3;--i:1;margin-bottom:14px"><i class="mt"></i><button type="button" data-v="12">Zen</button><button type="button" data-v="8" class="on">Normal</button><button type="button" data-v="5">Rapide</button></div>
+        <div class="row"><button class="btn pri big" id="qstart" type="button">Jouer</button><span class="stat">Record : <b id="qbest">–</b></span></div>
+      </div>
+      <div id="qplay" hidden>
+        <div class="qhead"><span class="stat">Question <b id="qn">1</b>/10</span><span class="spacer"></span><span class="stat">Série <b id="qs">0</b></span><span class="stat">Score <b id="qsc">0</b></span></div>
+        <div class="qbar"><i id="qtm"></i></div>
+        <div class="qask" id="qask">Quelle est la bonne orthographe ?</div>
+        <div class="qopts" id="qopts"></div>
+        <p class="note" id="qfb"></p>
+      </div>
+      <div id="qend" hidden>
+        <div class="qbig"><b id="qfin">0</b><span>/ 10</span></div>
+        <p class="hint" id="qmsg"></p>
+        <div class="row"><button class="btn pri" id="qagain" type="button">Rejouer</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-historique">
+    <h2 class="hero"><span class="w" style="--w:0">Tout</span> <span class="w" style="--w:1">ce</span> <span class="w" style="--w:2">que</span> <span class="w" style="--w:3">vous</span> <span class="w g" style="--w:4">avez</span> <span class="w g" style="--w:5">fait.</span></h2>
+    <div class="card">
+      <h2>Historique</h2>
+      <p class="hint">Vos générations et corrections, enregistrées uniquement dans ce navigateur (localStorage).</p>
+      <div class="opts" style="margin-top:0">
+        <label class="chk">Enregistrer l'historique <input type="checkbox" id="oHist" checked></label>
+      </div>
+      <div class="chips" id="hcats" style="margin-top:14px">
+        <button class="cat on" data-f="" type="button">Tout</button>
+        <button class="cat" data-f="g" type="button">Générations</button>
+        <button class="cat" data-f="c" type="button">Corrections</button>
+        <button class="cat" data-f="t" type="button">Transcriptions</button>
+      </div>
+      <input type="search" id="hfilter" placeholder="Rechercher dans l'historique…" aria-label="Rechercher">
+      <div id="hdeny" class="empty" hidden>
+        Le stockage local est désactivé (vous avez refusé).<br><br>
+        <button class="btn pri" id="hallow" type="button">Autoriser le stockage local</button>
+      </div>
+      <ul class="hlist" id="hlist"></ul>
+      <div class="empty" id="hempty" hidden>Rien pour l'instant.</div>
+      <div class="row" style="margin-top:16px" id="hbar">
+        <button class="btn sm" id="hexport" type="button">Exporter (.json)</button>
+        <span class="spacer"></span>
+        <button class="btn sm dng" id="hclear" type="button">Tout effacer</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <button class="link" data-open="legal" type="button">Mentions légales</button>
+      <button class="link" data-open="legal" data-sec="privacy" type="button">Confidentialité &amp; cookies</button>
+      <button class="link" id="prefs" type="button">Gérer mes préférences</button>
+      <a href="mailto:talcoitn@gmail.com">Contact</a>
+    </div>
+    <div>© 2026 TalcoInc · TalcoAdministration</div>
+    <div class="ver">TalcoWord v5 · build <b>5.0.0-202611180843</b> · <button class="link" id="fForce" type="button">Forcer la mise à jour</button></div>
+  </footer>
+</div>
+
+<!-- barre d'onglets flottante : se fait glisser au doigt -->
+<nav class="seg" id="tabs" role="tablist" aria-label="Sections">
+  <i class="thumb"></i>
+  <button role="tab" aria-selected="true" data-t="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+  <button role="tab" aria-selected="false" data-t="generer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Générer</button>
+  <button role="tab" aria-selected="false" data-t="corriger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h10M5 9h7M5 13h5"/><path d="M13 17l2.5 2.5L21 13"/></svg>Corriger</button>
+  <button role="tab" aria-selected="false" data-t="transcrire"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Transcrire</button>
+  <button role="tab" aria-selected="false" data-t="outils"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>Outils</button>
+</nav>
+
+<!-- bandeau de consentement -->
+<div class="banner" id="banner" role="dialog" aria-labelledby="bt" hidden>
+  <h3 id="bt"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Cookies &amp; stockage local</h3>
+  <p>TalcoWord n'utilise <b>aucun cookie publicitaire ni de suivi</b>. Avec votre accord, il enregistre dans votre navigateur (localStorage) votre historique, vos brouillons et vos réglages. Rien n'est envoyé à nos serveurs.</p>
+  <div class="row">
+    <button class="btn pri" id="bYes" type="button">Accepter</button>
+    <button class="btn" id="bNo" type="button">Refuser</button>
+    <button class="link" data-open="legal" data-sec="privacy" type="button">En savoir plus</button>
+  </div>
+</div>
+
+<!-- mentions légales -->
+<dialog class="sheet" id="legal" aria-labelledby="lt">
+  <header><h2 id="lt">Informations légales</h2><span class="spacer"></span><button class="btn sm" id="lclose" type="button">Fermer</button></header>
+  <div class="body">
+    <h3 id="sec-legal">Mentions légales</h3>
+    <ul>
+      <li><b>Site :</b> TalcoWord — <a href="https://natlacaxi.github.io/word/">https://natlacaxi.github.io/word</a></li>
+      <li><b>Éditeur et directeur de la publication :</b> TalcoAdministration</li>
+      <li><b>Contact :</b> <a href="mailto:talcoitn@gmail.com">talcoitn@gmail.com</a></li>
+      <li><b>Hébergeur :</b> GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</li>
+      <li><b>Propriété :</b> © 2026 TalcoInc. Tous droits réservés (code, textes, logo et design de TalcoWord).</li>
+    </ul>
+
+    <h3 id="sec-privacy">Confidentialité &amp; cookies</h3>
+    <ul>
+      <li><b>Aucun compte, aucune publicité, aucun outil de mesure d'audience, aucun cookie de suivi.</b></li>
+      <li><b>Stockage local (localStorage).</b> Avec votre accord uniquement : historique des générations et corrections, brouillons de saisie, réglages (taille du texte, options). Ces données restent dans votre navigateur et ne sont jamais transmises à l'éditeur. Votre choix (accepter / refuser) est lui-même mémorisé localement ; ce stockage strictement nécessaire ne requiert pas de consentement.</li>
+      <li><b>Contrôle.</b> Vous pouvez supprimer chaque entrée ou tout l'historique depuis l'onglet « Historique », modifier votre choix via « Gérer mes préférences », ou vider les données du site dans votre navigateur. Un refus supprime immédiatement les données enregistrées.</li>
+      <li><b>Générateur de fautes.</b> Il fonctionne entièrement dans votre navigateur ; les mots saisis ne sont pas envoyés.</li>
+      <li><b>Transcription audio.</b> Le mode « Précis » télécharge une fois le moteur Whisper (jsDelivr) et le modèle (Hugging Face), puis transcrit localement : l'audio n'est pas transmis. Le mode « Instantané » s'appuie sur le service de reconnaissance vocale de votre navigateur, qui peut envoyer l'audio à son éditeur selon sa propre politique.</li>
+      <li><b>Correcteur.</b> Si l'option « Correction en ligne » est activée, le texte à corriger est envoyé, au moment où vous cliquez sur « Corriger », à l'API publique LanguageTool (api.languagetool.org), qui le traite selon <a href="https://languagetool.org/legal/privacy" target="_blank" rel="noopener">sa propre politique de confidentialité</a>. Ne saisissez pas de données sensibles dans ce mode. Désactivée, la correction reste locale.</li>
+      <li><b>Vos droits.</b> Pour toute question ou demande relative à vos données (accès, effacement…), écrivez à <a href="mailto:talcoitn@gmail.com">talcoitn@gmail.com</a>.</li>
+    </ul>
+
+    <h3 id="sec-terms">Conditions d'utilisation</h3>
+    <ul>
+      <li>TalcoWord est fourni « en l'état », sans garantie d'exactitude : relisez toujours un texte corrigé avant de l'utiliser.</li>
+      <li>Le générateur de fautes est destiné à des usages légitimes (tests, pédagogie, jeux, recherche orthographique). Il est interdit de l'utiliser pour usurper une identité, tromper ou nuire à autrui.</li>
+      <li>L'éditeur peut modifier ou interrompre le service à tout moment. Dernière mise à jour : 1<sup>er</sup> novembre 2026.</li>
+    </ul>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="settings" aria-labelledby="st">
+  <header><h2 id="st">Réglages</h2><span class="spacer"></span><button class="btn sm" id="sclose" type="button">Fermer</button></header>
+  <div class="body">
+    <h3>Palette</h3>
+    <div class="swatches" id="pals">
+      <button type="button" data-p="aurore" class="on" style="--w1:#7a5cff;--w2:#14d6e8" aria-label="Aurore"><i></i>Aurore</button>
+      <button type="button" data-p="sunset" style="--w1:#ff5e3a;--w2:#ff2d95" aria-label="Sunset"><i></i>Sunset</button>
+      <button type="button" data-p="ocean" style="--w1:#0a84ff;--w2:#5ef2d6" aria-label="Océan"><i></i>Océan</button>
+      <button type="button" data-p="foret" style="--w1:#0fa968;--w2:#d4f23a" aria-label="Forêt"><i></i>Forêt</button>
+      <button type="button" data-p="nuit" style="--w1:#4338ff;--w2:#b44cff" aria-label="Nuit"><i></i>Nuit</button>
+    </div>
+    <h3>Comportement</h3>
+    <div class="opts" style="margin-top:6px">
+      <label class="chk">Animations <input type="checkbox" id="sAnim" checked></label>
+      <label class="chk">Vibrations (mobile) <input type="checkbox" id="sHaptic" checked></label>
+      <label class="chk">Défiler vers les résultats <input type="checkbox" id="sScroll" checked></label>
+    </div>
+    <h3>Mise à jour</h3>
+    <div class="row"><button class="btn sm" id="sForce" type="button">Forcer la mise à jour</button><span class="ver">Build <b>5.0.0-202611180843</b></span></div>
+    <h3>Raccourcis clavier</h3>
+    <ul class="keys">
+      <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Entrée</kbd> générer ou corriger</li>
+      <li><kbd>1</kbd>–<kbd>5</kbd> changer de section (hors saisie)</li>
+      <li><kbd>/</kbd> filtrer les résultats · <kbd>,</kbd> ouvrir les réglages</li>
+      <li><kbd>Échap</kbd> fermer une fenêtre</li>
+    </ul>
+    <h3>Données</h3>
+    <div class="row"><button class="btn sm dng" id="sReset" type="button">Effacer toutes mes données locales</button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/index-01.js"></script>
+<script src="js/index-02.js"></script>
+<script src="js/index-03.js"></script>
+<script src="js/index-04.js"></script>
+<script src="js/index-05.js"></script>
+<script src="js/index-06.js"></script>
+<script src="js/index-07.js"></script>
+<script src="js/index-08.js"></script>
+<script src="js/index-09.js"></script>
+</body>
+</html>

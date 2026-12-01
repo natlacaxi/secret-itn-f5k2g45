@@ -1,0 +1,26 @@
+{
+ "kind": "secret",
+ "dossiers": [
+  "exchange",
+  "cloud",
+  "map",
+  "prog",
+  "news",
+  "player",
+  "word",
+  "time",
+  "talcom"
+ ],
+ "fichiers": [
+  "index.html",
+  "exchange/index.html",
+  "cloud/index.html",
+  "map/index.html",
+  "prog/index.html",
+  "news/index.html",
+  "player/index.html",
+  "word/index.html",
+  "time/index.html",
+  "talcom/index.html"
+ ]
+}

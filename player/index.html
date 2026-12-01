@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="talco-garde.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TalcoPlayer</title>
+<meta name="description" content="TalcoPlayer : Undercover et Pendu, jouables directement dans le navigateur.">
+<meta name="theme-color" content="#12001c">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TalcoPlayer">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/index-01.css">
+<link rel="stylesheet" href="css/index-02.css">
+</head>
+<body>
+
+<main class="home" id="home">
+  <div class="brand">
+    <img src="logo.png" alt="" width="64" height="64">
+    <h1>TalcoPlayer</h1>
+  </div>
+  <p class="lead">Trois jeux à lancer entre amis, sans rien installer.</p>
+
+  <nav class="tiles" aria-label="Jeux">
+    <a class="tile undercover" href="#undercover">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 26c6-10 14-14 24-14s18 4 24 14c-2 14-10 26-24 26S10 40 8 26Z"/>
+        <circle cx="22" cy="30" r="4" fill="currentColor"/><circle cx="42" cy="30" r="4" fill="currentColor"/>
+        <path d="M26 42h12"/>
+      </svg>
+      <strong>Undercover</strong>
+      <span>Trouve l’infiltré parmi les joueurs.</span>
+    </a>
+    <a class="tile pendu" href="#pendu">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 58h28M20 58V8h26v10"/>
+        <circle cx="46" cy="25" r="6"/><path d="M46 31v14M46 36l-7 6M46 36l7 6M46 45l-6 9M46 45l6 9"/>
+      </svg>
+      <strong>Pendu</strong>
+      <span>Devine le mot avant qu’il ne soit trop tard.</span>
+    </a>
+    <a class="tile cerebro" href="#cerebro">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M32 10c-3-4-12-4-15 2-6 1-9 8-6 13-3 5 0 12 6 13 2 6 10 8 15 4"/>
+        <path d="M32 10c3-4 12-4 15 2 6 1 9 8 6 13 3 5 0 12-6 13-2 6-10 8-15 4"/>
+        <path d="M32 10v42M20 26h8M36 38h8"/>
+      </svg>
+      <strong>Cerebro</strong>
+      <span>Lance une partie de Cerebro.</span>
+    </a>
+  </nav>
+
+  <button class="install" id="install" type="button" hidden>Installer l’application</button>
+  <p class="hint" id="ios-hint" hidden>Sur iPhone : touche le bouton Partager de Safari, puis « Sur l’écran d’accueil ».</p>
+
+  <footer>
+    <button type="button" id="open-legal">Mentions légales</button>
+    <button type="button" id="open-cookies">Gérer les cookies</button>
+  </footer>
+</main>
+
+<section class="game" id="game" hidden aria-label="Jeu">
+  <div class="bar">
+    <a href="#" id="back">Accueil</a>
+    <h2 id="game-title"></h2>
+    <button type="button" id="fs">Plein écran</button>
+    <a id="newtab" target="_blank" rel="noopener" href="#">Nouvel onglet</a>
+  </div>
+  <div class="frame-wrap">
+    <iframe id="frame" title="Jeu" allow="fullscreen; autoplay; clipboard-write" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="err" id="err" hidden>
+      <h2>Ce jeu n’est pas disponible</h2>
+      <p>Son lien n’est pas configuré. Vérifie les secrets GitHub <code>PLAYER_1</code>, <code>PLAYER_2</code> et <code>PLAYER_3</code>, puis relance le déploiement.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cookies" id="cookies" role="region" aria-label="Cookies" hidden>
+  <p>TalcoPlayer utilise un seul cookie technique, pour retenir ton choix. Aucun suivi publicitaire.</p>
+  <div class="row">
+    <button class="btn main" type="button" data-consent="accepted">Accepter</button>
+    <button class="btn alt" type="button" data-consent="refused">Refuser</button>
+    <button class="link" type="button" id="cookies-more">Lire les mentions légales</button>
+  </div>
+</div>
+
+<dialog id="legal" aria-labelledby="legal-title">
+  <div class="legal-head">
+    <h2 id="legal-title">Mentions légales</h2>
+    <button class="btn alt" type="button" id="close-legal">Fermer</button>
+  </div>
+  <div class="legal-body">
+    <h3>Éditeur du site</h3>
+    <p>TalcoPlayer est édité par [À COMPLÉTER : nom ou pseudonyme de l’éditeur].</p>
+    <p>Contact : [À COMPLÉTER : adresse e-mail].</p>
+    <h3>Directeur de la publication</h3>
+    <p>[À COMPLÉTER : nom].</p>
+    <h3>Hébergement</h3>
+    <p>Le site est hébergé par GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+    <h3>Jeux intégrés</h3>
+    <p>Undercover et Pendu s’affichent dans TalcoPlayer depuis leurs propres pages. Ils sont indépendants du portail et peuvent enregistrer leurs propres données de jeu dans ton navigateur.</p>
+    <h3 id="cookies-info">Cookies</h3>
+    <p>TalcoPlayer dépose un seul cookie, <code>talco_consent</code>, qui mémorise ton choix pendant 6 mois. Il ne sert ni à te suivre ni à de la publicité. Tu peux changer d’avis à tout moment avec « Gérer les cookies ».</p>
+    <h3>Données personnelles</h3>
+    <p>TalcoPlayer ne collecte aucune donnée personnelle. Pour toute question ou demande, écris à l’adresse de contact ci-dessus.</p>
+    <h3>Propriété intellectuelle</h3>
+    <p>Le nom, le logo et le contenu de TalcoPlayer appartiennent à leur éditeur. Toute reproduction sans accord est interdite.</p>
+  </div>
+</dialog>
+
+<script src="js/index-01.js"></script>
+</body>
+</html>

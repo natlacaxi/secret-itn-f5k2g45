@@ -1,0 +1,8 @@
+$('#fav').addEventListener('click',e=>{const sw=e.target.closest('#showPl');if(sw){S.showPl=sw.checked;save();drawPl();return}const b=e.target.closest('button[data-a]');if(!b)return;const t=b.closest('[data-k]'),r=b.closest('[data-i]'),a=b.dataset.a,p=t?S[t.dataset.k]:r?S.fav[r.dataset.i]:null;
+if(a==='set'){tab('explore');toast('Cherchez un lieu, touchez ⭐ puis choisissez '+(t.dataset.k==='home'?'Domicile':'Travail'));$('#q').focus();return}
+if(!p)return;if(a==='show'){showPlace(p)}else if(a==='go'){tab('route');setPt('b',p,0);calc(1)}else if(a==='bus'){openTransit(p)}else if(a==='del'){S.fav.splice(+r.dataset.i,1);save();renderSaved();hw()}});
+hw=function(){const f=S.fav.slice(0,5).map((p,i)=>`<button data-f="${i}">${cat(p.cat)[1]} ${esc(p.name)}</button>`).join('');$('#hw').innerHTML=['home','work'].map(k=>`<button data-k="${k}">${k==='home'?'🏠 Domicile':'💼 Travail'}${S[k]?'':' ＋'}</button>`).join('')+f};
+$('#hw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset.f!==undefined?S.fav[b.dataset.f]:S[b.dataset.k];if(!q)return toast('Ouvrez un lieu puis touchez ⭐ pour le définir');setPt('b',q)};
+$('#qa').innerHTML='<button data-q="home">🏠 Domicile</button><button data-q="work">💼 Travail</button><button data-q="bus">🚌 Arrêts proches</button><button data-q="saved">⭐ Mes lieux</button><button data-q="rep">🚨 Signaler</button>';
+$('#qa').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset.q;if(q==='home'||q==='work')S[q]?showPlace(S[q]):toast('Pas encore défini : ouvrez un lieu puis touchez ⭐');else if(q==='bus'){tab('transit');$('#tNear').click()}else if(q==='saved')tab('saved');else $('#rpb').click()};
+hw();renderSaved();

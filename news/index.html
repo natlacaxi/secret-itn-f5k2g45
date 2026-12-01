@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="talco-garde.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talco News — le monde en direct</title>
+<meta name="description" content="Plus de 200 sources, traduction instantanée, marchés, météo, séismes et tendances : l'actualité mondiale en direct.">
+<meta name="theme-color" content="#0b0e14">
+<link rel="manifest" href="manifest.json?v=8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY4YTNkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDYyODVhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxNy4yOCIvPgogICAgPHBhdGggZD0iTTE0LjcyIDMySDQ5LjI4TTE3LjA0IDIzLjM2SDQ2Ljk2TTE3LjA0IDQwLjY0SDQ2Ljk2Ii8+CiAgICA8ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjcuNzgiIHJ5PSIxNy4yOCIvPgogICAgPHBhdGggZD0iTTMyIDE0LjcyVjQ5LjI4Ii8+CiAgPC9nPgogIDxjaXJjbGUgY3g9IjQ1LjQ4IiBjeT0iMTguNTIiIHI9IjMuNDYiIGZpbGw9IiNmZmYiLz4KPC9zdmc+Cg==">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" id="fav">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Talco News">
+<script src="js/index-01.js"></script>
+<link rel="stylesheet" href="css/index-01.css">
+<link rel="stylesheet" href="css/index-02.css">
+<link rel="stylesheet" href="css/index-03.css">
+<link rel="stylesheet" href="css/index-04.css">
+<link rel="stylesheet" href="css/index-05.css">
+<link rel="stylesheet" href="css/index-06.css">
+<link rel="stylesheet" href="css/index-07.css">
+</head>
+<body data-view="grid" data-tab="feed">
+<div class="aurora"><i></i><i></i><i></i></div>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="./" aria-label="Talco News">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#d6285a"/></linearGradient></defs>
+          <rect width="64" height="64" rx="15" fill="url(#lg)"/>
+          <g fill="none" stroke="#fff" stroke-width="2.24" stroke-linecap="round">
+            <circle cx="32" cy="32" r="17.28"/>
+    <path d="M14.72 32H49.28M17.04 23.36H46.96M17.04 40.64H46.96"/>
+    <ellipse cx="32" cy="32" rx="7.78" ry="17.28"/>
+    <path d="M32 14.72V49.28"/>
+          </g>
+          <circle cx="45.48" cy="18.52" r="3.46" fill="#fff"/>
+        </svg>
+        <b>Talco<span class="grad">News</span></b>
+      </a>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Rechercher un sujet, un pays, une personne…" aria-label="Rechercher" autocomplete="off">
+        <span class="kbd">/</span>
+      </div>
+      <select id="lang" class="ctl" title="Traduction automatique" aria-label="Langue de traduction">
+        <option value="off">🌐 Original</option>
+        <option value="fr" selected>🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="it">🇮🇹 Italiano</option>
+        <option value="pt">🇵🇹 Português</option>
+        <option value="ar">🇸🇦 العربية</option>
+      </select>
+      <button id="view" class="ctl hide-s" title="Affichage (v)" aria-label="Changer l'affichage">▦</button>
+      <button id="accent" class="ctl hide-s" title="Couleur" aria-label="Changer la couleur">🎨</button>
+      <button id="theme" class="ctl" title="Thème (t)" aria-label="Changer de thème">🌓</button>
+      <button id="install" class="ctl" title="Installer l'application" aria-label="Installer l'application">⤓ <span class="hide-s">Installer</span></button>
+      <button id="refresh" class="ctl" title="Actualiser (r)" aria-label="Actualiser"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></button>
+    </div>
+    <nav id="tabs" aria-label="Rubriques"></nav>
+  </div>
+  <div class="ticker" id="tickerWrap" hidden><div id="ticker"></div></div>
+</header>
+<div class="strip" id="strip"></div>
+<div class="layout">
+  <main>
+    <div id="feed">
+      <div id="status"></div>
+      <div id="chips"></div>
+      <div id="hero"></div>
+      <div id="grid"></div>
+      <div id="sentinel"></div>
+    </div>
+    <div id="info"></div>
+  </main>
+  <aside id="aside"></aside>
+</div>
+<footer>Talco News · les articles appartiennent à leurs éditeurs · traduction automatique · données : CoinGecko, Frankfurter, Open-Meteo, USGS, Wikimédia</footer>
+<button id="toTop" aria-label="Haut de page">↑</button>
+<div id="drawer" aria-hidden="true"><div class="ov" id="dov"></div><div class="sh" id="dsh" role="dialog" aria-modal="true"></div></div>
+<div id="toast"></div>
+
+<script src="js/index-02.js"></script>
+<script src="js/index-03.js"></script>
+<script src="js/index-04.js"></script>
+<script src="js/index-05.js"></script>
+<script src="js/index-06.js"></script>
+<script src="js/index-07.js"></script>
+<script src="js/index-08.js"></script>
+<script src="js/index-09.js"></script>
+<script src="js/index-10.js"></script>
+<script src="js/index-11.js"></script>
+<script src="js/index-12.js"></script>
+<script src="js/index-13.js"></script>
+<script src="js/index-14.js"></script>
+<script src="js/index-15.js"></script>
+<script src="js/index-16.js"></script>
+</body>
+</html>

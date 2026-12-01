@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="talco-garde.js"></script>
+<title>TalcoProg – Éditeur HTML, CSS, JS, Python, C++, Kotlin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="TalcoProg : écrivez du HTML, CSS et JS, le résultat s'affiche instantanément.">
+<meta name="theme-color" content="#0e0b1a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TalcoProg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/index-01.css">
+<link rel="stylesheet" href="css/index-02.css">
+<link rel="stylesheet" href="css/index-03.css">
+</head>
+<body>
+<div class="app">
+<header>
+ <button class="act" id="sidet" title="Fichiers, blocs de code et guides"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="t">Menu</span></button>
+ <div class="logo"><img src="icon.svg" alt=""><span>Talco<b>Prog</b></span></div>
+ <div class="seg" role="group" aria-label="Affichage">
+  <button data-v="code" aria-pressed="false" title="Code en plein écran"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span class="t">Code</span></button>
+  <button data-v="split" aria-pressed="true" title="Fenêtre partagée"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg><span class="t">Partagé</span></button>
+  <button data-v="res" aria-pressed="false" title="Résultat en plein écran"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="t">Résultat</span></button>
+ </div>
+ <button class="act hot" id="runb" style="display:none" title="Exécuter (Ctrl+Entrée)"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg><span class="t">Exécuter</span></button>
+ <button class="act" id="orient" title="Côte à côte / empilé"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18"/></svg><span class="t">Orientation</span></button>
+ <button class="act" id="imp" title="Importer .json, .html, .css ou .js"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg><span class="t">Importer</span></button>
+ <div class="mwrap"><button class="act hot" id="exp" title="Exporter (Ctrl+S : page .html)"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 17v3h16v-3"/></svg><span class="t">Exporter</span></button>
+  <div id="menu"><button data-x="html">Page .html (tout fusionné)</button><button data-x="fjson">Ce dossier en .json</button><button data-x="ajson">Tous les dossiers en .json</button></div></div>
+ <button class="act" id="fs" title="Plein écran du navigateur"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="t">Plein écran</span></button>
+ <button class="act hot" id="install" title="Installer l'application"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg><span class="t">Installer</span></button>
+</header>
+<div class="body">
+<aside id="side">
+ <div class="stabs"><button data-tab="files">Fichiers</button><button data-tab="lib">Blocs</button><button data-tab="guide">Guides</button></div>
+ <div id="filt"><div class="chips"><button data-l="-1">Tous</button><button data-l="0">Débutant</button><button data-l="1">Intermédiaire</button><button data-l="2">Confirmé</button></div><input id="q" type="search" placeholder="Rechercher…" aria-label="Rechercher"></div>
+ <div id="list"></div>
+</aside>
+<div class="work" id="main" data-view="split" data-dir="row">
+ <section class="pane" id="codePane"><div id="tabs"></div><div class="ed"><div id="gut">1</div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code"></textarea></div></section>
+ <div id="bar" role="separator" aria-label="Redimensionner"></div>
+ <section class="pane" id="resPane"><iframe id="out" title="Résultat" sandbox="allow-scripts allow-modals allow-forms allow-popups allow-pointer-lock allow-downloads"></iframe></section>
+ <div id="drop">Déposez vos fichiers ici</div>
+</div>
+</div>
+<footer><span id="st0"></span><span id="st1">1 ligne</span><span id="st2">0 caractère</span><span class="ok" id="st3">Exécuté</span></footer>
+</div>
+<input type="file" id="file" multiple hidden>
+<div id="toast" role="status"></div>
+<script src="js/lib-01.js"></script>
+<script src="js/lib-02.js"></script>
+<script src="js/lib-03.js"></script>
+<script src="js/index-01.js"></script>
+<script src="js/index-02.js"></script>
+<script src="js/index-03.js"></script>
+<script src="js/index-04.js"></script>
+<script src="js/index-05.js"></script>
+<script src="js/index-06.js"></script>
+<script src="js/index-07.js"></script>
+</body>
+</html>

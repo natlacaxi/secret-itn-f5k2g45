@@ -1,0 +1,19 @@
+$('#acbody').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+if(t.id==='ali')return doAuth(0);if(t.id==='acr')return doAuth(1);
+if(t.id==='aout'){post({type:'talco-logout'});await FB.au.signOut(FB.auth);toast('Déconnecté');return closeAcc()}
+if(t.id==='aexp'){const d={pseudo:me.pseudo,favoris:S.fav,domicile:S.home||null,travail:S.work||null,trajets:S.trips,exporte_le:new Date().toISOString()},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='mes-donnees-talcomap.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);return}
+if(t.id==='adel'){if(!confirm('Supprimer définitivement vos données TalcoMap (favoris, trajets, signalements) ?'))return;try{const u=FB.auth.currentUser;await purge(u.uid);await FB.db.remove(rf('users/'+u.uid));try{await FB.au.deleteUser(u)}catch(e){}S.fav=[];S.trips=[];S.home=S.work=null;save();renderSaved();hw();toast('Données supprimées');post({type:'talco-logout'});await FB.au.signOut(FB.auth).catch(()=>{});closeAcc()}catch(x){toast(aerr(x.code||x.message))}return}
+if(t.dataset.ab){const id=t.dataset.ab,sn=await FB.db.get(rf('banned/'+id));try{sn.exists()?await FB.db.remove(rf('banned/'+id)):await FB.db.set(rf('banned/'+id),true)}catch(x){toast('Refusé')}return adminList()}
+if(t.dataset.ad){if(!confirm('Supprimer les données et signalements de cet utilisateur et le suspendre ?'))return;try{const id=t.dataset.ad;await purge(id);await FB.db.set(rf('banned/'+id),true);await FB.db.update(rf('users/'+id),{deleted:true});toast('Utilisateur supprimé et suspendu')}catch(x){toast('Refusé')}adminList()}});
+$('#acbody').addEventListener('change',e=>{if(e.target.id==='ad-pol')FB.db.set(rf('config/policeAlerts'),e.target.checked).catch(()=>toast('Refusé'))});
+$('#acbody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ap'){e.preventDefault();doAuth(0)}});
+$('#acb').onclick=openAcc;$('#s-acc').onclick=openAcc;$('#acx').onclick=closeAcc;fbStart();
+function saveTrip(m,r){S.trips.unshift({a:{lat:rt.a.lat,lon:rt.a.lon,name:rt.a.name},b:{lat:rt.b.lat,lon:rt.b.lon,name:rt.b.name},m,d:r.duration,k:r.distance,t:Date.now()});S.trips=S.trips.slice(0,30);save();renderTrips();toast('Trajet enregistré'+(me?'':' sur cet appareil (connectez-vous pour le synchroniser)'))}
+function renderTrips(){const e=$('#trips');e.innerHTML='<h3>🧭 Trajets</h3>'+(S.trips.length?S.trips.map((t,i)=>`<div class="fld"><button class="trp" data-tr="${i}" style="flex:1;text-align:left;border-radius:16px;color:var(--ink)"><b>${M[t.m][0]} ${esc(t.a.name)} → ${esc(t.b.name)}</b><br><small class="mut">${fdur(t.d)} · ${fd(t.k)}</small></button><button data-td="${i}" aria-label="Supprimer">✕</button></div>`).join(''):'<p class="mut">Touchez 💾 sur un trajet pour l\'enregistrer.</p>')}
+$('#t-saved').addEventListener('click',e=>{const x=e.target.closest('[data-tr]'),y=e.target.closest('[data-td]');if(x){const t=S.trips[x.dataset.tr];if(!t)return;mode=t.m;rt.a=t.a;rt.b=t.b;$('#ra').value=t.a.name;$('#rb').value=t.b.name;tab('route');calc()}if(y){S.trips.splice(+y.dataset.td,1);save();renderTrips()}});
+const _rs=renderSaved;renderSaved=function(){_rs();renderTrips()};renderSaved();
+
+/* Horaires : hub transport */
+const TC={BUS:'Bus',COACH:'Bus',TRAM:'Tram',SUBWAY:'Métro',METRO:'Métro',SUBURBAN:'RER / Transilien',RAIL:'Train',REGIONAL_RAIL:'Train',REGIONAL_FAST_RAIL:'Train',HIGHSPEED_RAIL:'Train',LONG_DISTANCE:'Train',NIGHT_RAIL:'Train',FERRY:'Bateau',CABLE_CAR:'Câble',FUNICULAR:'Funiculaire',AERIAL_LIFT:'Câble'},tcat=m=>TC[m]||'Autre';
+let tStop=null,tArr=0,tFilter='Tous',tTimer=null,tData=[];
+async function tj(u){const r=await fetch('https://api.transitous.org/api/'+u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}

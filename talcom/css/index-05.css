@@ -1,0 +1,24 @@
+.doc .btn[hidden] { display: none; }
+.doc .foot { margin-top: 28px; color: var(--muted); font-size: .82rem; }
+/* Fenêtre d'aide à l'installation */
+dialog {
+    border: 0; border-radius: 20px; padding: 24px; width: min(92vw, 520px);
+    background: var(--chip); color: var(--ink); font-family: var(--sans);
+    box-shadow: 0 30px 80px var(--shadow-strong);
+  }
+dialog::backdrop { background: rgba(8, 10, 18, .6); }
+dialog h2 { margin: 0 0 6px; font-size: 1.2rem; }
+dialog > p { margin: 0 0 14px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.how > div { padding: 9px 12px; border-radius: 12px; margin-bottom: 6px; }
+.how > div.me { background: rgba(107, 181, 232, .2); }
+.how dt { font-weight: 700; font-size: .92rem; }
+.how dd { margin: 2px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.how > div.me dd { color: var(--ink); }
+dialog form { margin-top: 14px; display: flex; justify-content: flex-end; }
+dialog .act { color: var(--ink); border-color: var(--muted); }
+dialog .act:hover { background: var(--paper); }
+/* Mouvement réduit : on raccourcit, on ne supprime pas */
+@media (prefers-reduced-motion: reduce) {
+    .logo { transition-duration: .35s, .2s, .2s, .2s; }
+    #site, #about { transition-duration: .2s, .2s, 0s; }
+  }
