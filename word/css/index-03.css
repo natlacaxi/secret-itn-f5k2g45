@@ -1,0 +1,33 @@
+label.l{display:flex;justify-content:space-between;align-items:baseline;font-size:.76rem;color:var(--mut);margin:16px 0 4px;text-transform:uppercase;letter-spacing:.07em}
+label.l output{color:#fff;font-size:.95rem;letter-spacing:0;text-transform:none;font-weight:700}
+input[type=text],input[type=search],textarea,select{width:100%;padding:13px 16px;border-radius:14px;color:#fff;font:1rem var(--sans);outline:none;background:var(--s2);border:1px solid var(--bd);transition:border-color .2s,box-shadow .2s}
+textarea{min-height:210px;resize:vertical;line-height:1.55;font-size:var(--fs)}
+input::placeholder,textarea::placeholder{color:rgba(168,159,200,.55)}
+input:focus,textarea:focus,select:focus{border-color:var(--a1);box-shadow:0 0 0 3px var(--glow)}
+select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+select option{color:#111}
+textarea.drop{border-color:var(--a2);box-shadow:0 0 0 3px var(--glow)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 0 auto}
+.row>.grow{flex:1 1 220px}
+.tools{margin-top:12px}
+.kb{margin-top:14px;justify-content:space-between}
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;border:1px solid var(--bd2);background:var(--s2);color:#fff;font:600 .92rem var(--sans);cursor:pointer;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.btn:hover{background:var(--s3);border-color:var(--a1)}
+.btn:active{transform:scale(.95)}
+.btn.pri{background:var(--grad);border-color:transparent;box-shadow:0 8px 22px var(--glow)}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn.dng{color:#fca5a5}
+.btn.sm{padding:8px 14px;font-size:.82rem;border-radius:12px}
+.btn.ico{padding:9px 11px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn.rec{background:#dc2626;border-color:transparent;animation:recp 1.2s ease-in-out infinite}
+@keyframes recp{50%{box-shadow:0 0 0 7px rgba(220,38,38,.28)}}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.link{background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link:hover{color:#fff}
+/* interrupteurs */
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin-top:14px}
+.chk{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-radius:14px;font-size:.9rem;cursor:pointer;user-select:none;background:var(--s2);border:1px solid var(--bd)}
+.chk input{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:99px;flex:none;position:relative;cursor:pointer;background:#3a2d5c;transition:background .25s}

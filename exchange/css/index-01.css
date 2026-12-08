@@ -1,0 +1,32 @@
+:root{
+  --bg:#fff;--bg2:#f2f2f7;--fill:rgba(118,118,128,.12);
+  --txt:#000;--sub:#8e8e93;--sep:rgba(60,60,67,.16);
+  --blue:#007aff;--sent:#34c759;--recv:#e9e9eb;--danger:#ff3b30;
+  --rowline:rgba(255,255,255,.55);--scrim:rgba(255,255,255,.14);--g-a:1;--lg:.7;--g-bg:rgba(255,255,255,.06);--g-edge:rgba(255,255,255,.7);--g-hi:rgba(255,255,255,.95);--g-lo:rgba(255,255,255,.35);
+  --g-sh:0 10px 30px rgba(0,0,0,.13),0 1px 4px rgba(0,0,0,.08);--g-tint:rgba(120,125,140,.10);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#000;--bg2:#1c1c1e;--fill:rgba(118,118,128,.24);
+  --txt:#fff;--sub:#98989f;--sep:rgba(84,84,88,.55);
+  --blue:#0a84ff;--sent:#30d158;--recv:#262629;--danger:#ff453a;
+  --rowline:rgba(255,255,255,.22);--scrim:rgba(0,0,0,.28);--g-a:.3;--g-bg:rgba(40,40,46,.14);--g-edge:rgba(255,255,255,.14);--g-hi:rgba(255,255,255,.34);--g-lo:rgba(255,255,255,.08);
+  --g-sh:0 10px 30px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.4);--g-tint:rgba(255,255,255,.04);
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{font-family:var(--font);color:var(--txt);background:var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a,.link{color:var(--blue);text-decoration:none;cursor:pointer;font-weight:500}
+.hidden{display:none!important}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* ===== LIQUID GLASS (intensité --lg : 0 → 1) ===== */
+.glass{position:relative;isolation:isolate;
+  background:linear-gradient(155deg,rgba(255,255,255,calc((.04 + .12*var(--lg))*var(--g-a))),rgba(255,255,255,calc((.01 + .03*var(--lg))*var(--g-a))) 62%),var(--g-bg);
+  backdrop-filter:blur(calc(6px + 26px*var(--lg))) saturate(calc(1 + 1.1*var(--lg))) brightness(1.05);-webkit-backdrop-filter:blur(calc(6px + 26px*var(--lg))) saturate(calc(1 + 1.1*var(--lg))) brightness(1.05);
+  box-shadow:inset 0 0 0 .5px var(--g-edge),inset 0 calc(2px*var(--lg)) 3px -1px var(--g-hi),inset 0 calc(-2px*var(--lg)) 3px -1px var(--g-lo),inset 0 0 calc(26px*var(--lg)) var(--g-tint),var(--g-sh);
+  transition:transform .5s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:calc(.6px + 1.1px*var(--lg));pointer-events:none;z-index:1;
+  background:conic-gradient(from 200deg,rgba(255,255,255,calc(.95*var(--lg))),rgba(255,255,255,0) 22%,rgba(255,255,255,calc(.45*var(--lg))) 50%,rgba(255,255,255,0) 72%,rgba(255,255,255,calc(.95*var(--lg))));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}

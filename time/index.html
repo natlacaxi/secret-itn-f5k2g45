@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="talco-garde.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TalcoTime</title>
+<meta name="description" content="Horloges du monde entier, personnalisables : styles, couleurs, modèles, favoris.">
+<meta name="theme-color" content="#0c0c10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TalcoTime">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="css/style-01.css">
+<link rel="stylesheet" href="css/style-02.css">
+<link rel="stylesheet" href="css/style-03.css">
+<link rel="stylesheet" href="css/style-04.css">
+<link rel="stylesheet" href="css/style-05.css">
+<link rel="stylesheet" href="css/style-06.css">
+<link rel="stylesheet" href="css/style-07.css">
+<link rel="stylesheet" href="css/style-08.css">
+<link rel="stylesheet" href="css/style-09.css">
+</head>
+<body>
+<div class="bg"></div>
+<header>
+  <h1 class="brand">Talco<em>Time</em><small>L’heure du monde entier</small></h1>
+  <div id="loc"><div class="k">Heure locale</div><div class="lt"></div><div class="d"></div><button class="sync" id="sync" type="button">Synchronisation…</button></div>
+</header>
+<div class="ruler"><i id="rl"></i></div>
+<nav class="toolbar">
+  <input id="f" type="text" placeholder="Rechercher…" autocomplete="off" enterkeyhint="search">
+  <input id="q" type="text" list="cl" placeholder="＋ Ajouter une ville…" autocomplete="off" enterkeyhint="done">
+  <button class="b main" id="add">＋ Horloge</button>
+  <button class="b" id="mod">Modèles</button>
+  <button class="b" id="favf" aria-pressed="false">★ Favoris</button>
+  <label class="zm" title="Zoom (+ / −)"><span>Zoom</span><input type="range" id="zoom" min=".6" max="2.2" step=".05" value="1" aria-label="Zoom"></label>
+  <span class="cnt" id="cnt"></span>
+  <button class="b" id="cfg">Réglages</button>
+  <button class="b" id="fs">⛶<span class="lg"> Plein écran</span></button>
+  <button class="b" id="inst" hidden>⤓ Installer</button>
+</nav>
+<main id="grid"></main>
+<datalist id="cl"></datalist>
+<dialog id="dlg"></dialog>
+<dialog id="gal">
+  <div class="gh"><h2>Modèles</h2><button class="b" id="gx" aria-label="Fermer">✕</button></div>
+  <div class="row"><input id="gs" type="text" placeholder="Chercher un modèle (néon, rétro, gare…)" autocomplete="off"><input id="gc" type="text" list="cl" placeholder="Ville du nouveau modèle (vide = chez moi)" autocomplete="off"></div>
+  <div class="row tabs" id="gt"><button class="b chip on" data-t="all">Tous</button><button class="b chip" data-t="fav">★ Favoris</button><button class="b chip" data-t="mine">Mes modèles</button></div>
+  <div class="gg" id="gg"></div>
+</dialog>
+<dialog id="set">
+  <h2>Réglages</h2>
+  <details class="gp" open><summary>Apparence</summary>
+    <label>Ambiance</label><div class="row th" id="ths"></div>
+    <div class="fg">
+      <div><label for="s_dens">Densité</label><select id="s_dens"><option value="compact">Compacte</option><option value="normal">Normale</option><option value="airy">Aérée</option></select></div>
+      <div><label for="s_sort">Tri</label><select id="s_sort"><option value="manual">Manuel (glisser)</option><option value="name">Nom A→Z</option><option value="time">Fuseau</option><option value="fav">Favoris d’abord</option></select></div>
+      <div><label for="s_round">Arrondi des cartes</label><select id="s_round"><option value="-1">Par horloge</option><option value="0">Carré</option><option value="12">Léger</option><option value="24">Doux</option><option value="40">Très rond</option><option value="50">Galet</option></select></div>
+      <div><label for="s_lang">Langue de la date</label><select id="s_lang"></select></div>
+      <div><label for="s_defStyle">Style des nouvelles</label><select id="s_defStyle"></select></div>
+      <div><label for="s_def24">Format des nouvelles</label><select id="s_def24"><option value="1">24 h</option><option value="0">12 h</option></select></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <label class="ck"><input type="checkbox" id="s_bg"> Fond animé</label>
+      <label class="ck"><input type="checkbox" id="s_grain"> Grain du fond</label>
+      <label class="ck"><input type="checkbox" id="s_ruler"> Règle graduée</label>
+      <label class="ck"><input type="checkbox" id="s_head"> Heure en en-tête</label>
+    </div>
+  </details>
+  <details class="gp"><summary>Plein écran</summary>
+    <div class="row" style="margin-top:10px">
+      <label class="ck"><input type="checkbox" id="s_fsSwipe"> Glisser pour changer de style</label>
+      <label class="ck"><input type="checkbox" id="s_fsHud"> Afficher les commandes</label>
+      <label class="ck"><input type="checkbox" id="s_fsWake"> Garder l’écran allumé</label>
+    </div>
+    <div class="fg">
+      <div><label for="s_fsMode">Le glissement change</label><select id="s_fsMode"><option value="models">Les modèles complets</option><option value="styles">Les styles seulement</option></select></div>
+      <div><label for="s_fsAuto">Défilement automatique</label><select id="s_fsAuto"><option value="0">Désactivé</option><option value="5">5 s</option><option value="10">10 s</option><option value="20">20 s</option><option value="30">30 s</option><option value="60">1 min</option></select></div>
+    </div>
+  </details>
+  <details class="gp"><summary>Application</summary>
+    <div class="row" style="margin-top:10px">
+      <label class="ck"><input type="checkbox" id="s_sync"> Heure mondiale via Internet (ignore l’heure du téléphone)</label>
+      <label class="ck"><input type="checkbox" id="s_favicon"> Favicon animé</label>
+      <label class="ck"><input type="checkbox" id="s_title"> Heure dans l’onglet</label>
+    </div>
+    <p id="syncinfo" class="syncinfo"></p><div class="row"><button class="b" id="bsync">Synchroniser maintenant</button></div>
+  </details>
+  <details class="gp"><summary>Pour toutes les horloges</summary>
+    <div class="row" style="margin-top:10px"><button class="b" id="b24">24 h</button><button class="b" id="b12">12 h</button><button class="b" id="bsec">Secondes ±</button><button class="b" id="bdate">Date ±</button><select id="b_style" style="width:auto"></select></div>
+  </details>
+  <details class="gp"><summary>Sauvegarde</summary>
+    <div class="row" style="margin-top:10px"><button class="b" id="bexp">Exporter</button><button class="b" id="bimp">Importer</button><button class="b del" id="breset">Tout réinitialiser</button></div>
+  </details>
+  <div class="foot"><button class="b main" id="sx">Fermer</button></div>
+</dialog>
+<div id="fsv" hidden>
+  <div class="stage" id="stage"></div>
+  <div class="hud" id="hud">
+    <div class="hb"><button class="b" id="fclose">✕ Fermer</button><div class="hinfo"><b id="fname"></b><span id="fstyle"></span></div><button class="b main" id="fkeep">Garder ce style</button></div>
+    <button class="hn l" id="fprev" aria-label="Style précédent">‹</button><button class="hn r" id="fnext" aria-label="Style suivant">›</button>
+    <div class="hb"><span class="hint">Glisse ← → style · ↑ ↓ horloge</span><button class="b" id="frnd">Hasard</button></div>
+  </div>
+</div>
+<div id="toast" popover="manual"></div>
+<input type="file" id="file" accept="application/json" hidden>
+<script src="js/app-01.js" defer></script>
+<script src="js/app-02.js" defer></script>
+<script src="js/app-03.js" defer></script>
+<script src="js/app-04.js" defer></script>
+<script src="js/app-05.js" defer></script>
+<script src="js/app-06.js" defer></script>
+<script src="js/app-07.js" defer></script>
+<script src="js/app-08.js" defer></script>
+<script src="js/app-09.js" defer></script>
+<script src="js/app-10.js" defer></script>
+<script src="js/app-11.js" defer></script>
+<script src="js/app-12.js" defer></script>
+<script src="js/app-13.js" defer></script>
+<script src="js/app-14.js" defer></script>
+</body>
+</html>

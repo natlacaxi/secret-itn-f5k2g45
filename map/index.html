@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr"><head>
+<script src="js/index-01.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TalcoMap — le monde à portée de main</title>
+<meta name="description" content="Carte OpenStreetMap, itinéraires voiture, vélo, marche et transports, services à proximité.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TalcoMap"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1a73e8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/index-01.css">
+<link rel="stylesheet" href="css/index-02.css">
+<link rel="stylesheet" href="css/index-03.css">
+<link rel="stylesheet" href="css/index-04.css">
+<link rel="stylesheet" href="css/index-05.css"></head>
+<body>
+<div id="map"></div>
+<div id="tools"><button id="zi" aria-label="Zoom avant">＋</button><button id="zo" aria-label="Zoom arrière">－</button><button id="loc" aria-label="Ma position">◎</button><button id="bc" aria-label="Changer de fond de carte">🗺</button><button id="ms" aria-label="Mesurer une distance">📏</button><button id="fs" aria-label="Plein écran">⛶</button><button id="rpb" aria-label="Signaler">🚨</button></div>
+<div id="toast" role="status"></div>
+<div id="top"><div id="sb"><img class="logo" src="favicon.svg" alt=""><input id="q" type="search" placeholder="Rechercher sur TalcoMap" autocomplete="off" enterkeyhint="search"><button id="mic" aria-label="Recherche vocale" hidden>🎤</button><button id="acb" aria-label="Compte" title="Compte">👤</button><button id="sbS" aria-label="Réglages">⚙️</button></div><div id="qr" class="ac"></div><div class="chips" id="chips"></div></div>
+<nav id="tabs"><button data-t="explore" class="on"><i>🧭</i>Explorer</button><button data-t="route"><i>🚗</i>Trajet</button><button data-t="transit"><i>🚌</i>Horaires</button><button data-t="saved"><i>⭐</i>Mes lieux</button><button data-t="set"><i>⚙️</i>Réglages</button></nav>
+<aside id="panel" class="mid">
+<div id="grip" aria-label="Déplacer le panneau"></div>
+<header><h1 id="ttl">Explorer</h1><button id="inst" hidden>Installer</button></header>
+<div class="body">
+<section id="t-explore">
+<div class="chips" id="qa"></div>
+<div id="place" hidden></div>
+<label class="ck"><input type="checkbox" id="onlyOpen"> Ouverts maintenant</label>
+<div id="sl"><p class="mut">Choisissez une catégorie en haut, ou cherchez un lieu.</p></div>
+</section>
+<section id="t-route" hidden>
+<div class="chips" id="hw"></div>
+<div class="fld"><input id="ra" placeholder="Départ" autocomplete="off"><button id="ga" aria-label="Ma position">◎</button><button id="pa" aria-label="Choisir sur la carte">📌</button></div><div id="rac" class="ac"></div>
+<div class="fld"><input id="rb" placeholder="Arrivée" autocomplete="off"><button id="pb" aria-label="Choisir sur la carte">📌</button></div><div id="rbc" class="ac"></div>
+<div class="row"><button id="sw">⇅ Inverser</button><input type="datetime-local" id="when" title="Heure de départ (transports)" style="flex:1"><button id="go" class="pri">Calculer</button></div>
+<div id="cards"></div><p class="mut" id="tmsg"></p><div id="det"></div>
+</section>
+<section id="t-transit" hidden>
+<input id="tq" type="search" placeholder="Arrêt ou gare (ex. République, Part-Dieu…)" autocomplete="off">
+<div id="tqr" class="ac"></div>
+<div class="row"><button class="pri" id="tNear">📍 Autour de moi</button><button id="tHome">🏠 Domicile</button><button id="tWork">💼 Travail</button></div>
+<div id="tl"><p class="mut">Horaires en direct des bus, tramways, métros et trains. Cherchez un arrêt, ou touchez « Autour de moi ».</p></div>
+</section>
+<section id="t-saved" hidden><div id="fav"></div><div id="trips"></div><div id="hist"></div></section>
+<section id="t-set" hidden>
+<label>Thème<select id="s-theme"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label>
+<label>Fond de carte<select id="s-base"><option value="osm">OpenStreetMap</option><option value="voyager">Voyager (clair, moderne)</option><option value="light">Clair épuré</option><option value="dark">Sombre</option><option value="street">Rues (Esri)</option><option value="cyclo">CyclOSM (vélo)</option><option value="topo">Relief (OpenTopoMap)</option><option value="etopo">Relief (Esri)</option><option value="sat">Satellite</option></select></label>
+<label>Unités<select id="s-unit"><option value="km">Kilomètres</option><option value="mi">Miles</option></select></label>
+<p class="mut">Couches superposées</p>
+<label class="ck"><input type="checkbox" data-o="opnv"> Lignes de transport</label>
+<label class="ck"><input type="checkbox" data-o="cyc"> Itinéraires vélo</label>
+<label class="ck"><input type="checkbox" data-o="hike"> Sentiers de randonnée</label>
+<label class="ck"><input type="checkbox" data-o="rail"> Réseau ferré</label>
+<label class="ck"><input type="checkbox" id="s-follow"> Suivre ma position en continu</label>
+<div class="row"><label style="flex:1">Conso (L/100 km)<input id="s-cons" type="number" step="0.1" min="1"></label><label style="flex:1">Prix du litre (€)<input id="s-price" type="number" step="0.01" min="0"></label></div>
+<div class="row"><button id="s-acc">👤 Compte</button><button id="s-inst">Installer l'application</button><button id="s-legal">Mentions légales &amp; cookies</button><button id="s-clear">Effacer mes données</button></div>
+<p class="mut">Cartes © contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Itinéraires : OSRM (routing.openstreetmap.de) · Transports : <a href="https://transitous.org/sources/">Transitous</a> · Recherche : Nominatim · Services : Overpass. Contact : <a href="mailto:contact@talcomap.example">contact@talcomap.example</a> (à remplacer par ton adresse).</p>
+</section>
+</div></aside>
+<div class="modal" id="legal" hidden role="dialog" aria-modal="true" aria-labelledby="lt"><div class="mbox">
+<h2 id="lt">Avant de commencer</h2>
+<div class="mscroll">
+<p class="mut">Dernière mise à jour : 17 novembre 2026. Ces règles s'appliquent à TalcoMap et aux services associés TalcoAdministration, TalcoINT, Talco-IT-Networks et TalcoINC2026.</p>
+<h3>1. Éditeur et mentions légales</h3>
+<p>Éditeur : TalcoINC2026 (avec TalcoAdministration, TalcoINT et Talco-IT-Networks). Adresse, forme juridique, numéro d'immatriculation, directeur de la publication : <i>[à compléter]</i>. Contact : <i>[adresse e-mail à compléter]</i>. Hébergeur : <i>[à compléter]</i>. Les comptes administrateurs sont ceux d'Anton et de Talco.</p>
+<h3>2. Objet du service</h3>
+<p>TalcoMap affiche une carte, calcule des itinéraires (voiture, vélo, marche, transports), propose un guidage, des services à proximité, et un compte (connexion Talco-IT-Networks) pour enregistrer vos lieux et trajets et partager des signalements. L'accès se fait par la page de connexion.</p>
+<h3>3. Compte</h3>
+<p>Le compte se crée avec un pseudo (3 à 20 caractères) et un mot de passe. Il est réservé aux personnes de 15 ans ou plus. Vous êtes responsable de la confidentialité de votre mot de passe. Aucune adresse e-mail réelle n'est demandée : en cas d'oubli, le mot de passe ne peut pas être récupéré par e-mail.</p>
+<h3>4. Signalements (contrôleurs, police, accidents…)</h3>
+<p>Les signalements sont visibles par tous les visiteurs, avec votre pseudo, la position, le type et l'heure. Ils expirent automatiquement à l'affichage (de 1 h à 24 h selon le type). Vous vous engagez à ne signaler que des faits réels et actuels, sans propos injurieux, sans donnée personnelle sur des tiers et sans détournement. Les signalements sont indicatifs et peuvent être inexacts. Dans certains pays, dont la France, la diffusion d'informations sur les contrôles routiers est encadrée par la loi : l'éditeur peut désactiver à tout moment les alertes police, contrôleurs et radars, ou se conformer à toute demande des autorités. Vous êtes responsable des signalements que vous publiez.</p>
+<h3>5. Modération et suspension</h3>
+<p>Les administrateurs peuvent supprimer tout signalement et suspendre un compte, avec suppression de ses données et signalements, notamment en cas d'abus, de faux signalements, de harcèlement ou de contenu illicite. Un compte suspendu ne peut plus se connecter ni publier.</p>
+<h3>6. Sécurité routière et responsabilité</h3>
+<p>Le guidage et les temps de trajet sont des estimations. Respectez le code de la route et la signalisation réelle, ne manipulez pas le téléphone en conduisant. Les données cartographiques peuvent comporter des erreurs. Le service est fourni sans garantie de disponibilité, et l'éditeur n'est pas responsable des dommages résultant de son usage, dans les limites permises par la loi.</p>
+<h3>7. Données personnelles</h3>
+<p>Responsable du traitement : TalcoINC2026 (coordonnées ci-dessus). Données traitées : pseudo, identifiant technique, mot de passe (stocké chiffré par Firebase Authentication, jamais lisible par l'éditeur), favoris, domicile, travail, trajets enregistrés, signalements (type, position, heure, pseudo), votes de confirmation, état de suspension, journaux techniques. Votre position GPS n'est utilisée que sur action de votre part (bouton de localisation, guidage, signalement) et n'est conservée que si vous publiez un signalement ou enregistrez un lieu.</p>
+<p>Finalités et bases légales : fournir le compte et la synchronisation (exécution du service) ; afficher les signalements et modérer (intérêt légitime de sécurité et de qualité) ; mesure d'audience (consentement, facultatif). Destinataires : Google Firebase (authentification, base de données, éventuellement Analytics), avec des transferts possibles hors Union européenne encadrés par les garanties de Google ; les services cartographiques listés au point 9 reçoivent vos requêtes techniques. Aucune vente de données.</p>
+<p>Durées : compte et données synchronisées jusqu'à suppression du compte ; signalements supprimés au plus tard à la prochaine connexion de leur auteur ou d'un administrateur après 24 h ; cache et préférences jusqu'à effacement des données du site. Vos droits : accès, rectification, effacement, portabilité, opposition, limitation, et retrait du consentement à tout moment. Dans l'application : Compte → Exporter mes données, Supprimer mon compte, et Réglages pour les cookies. Réclamation possible auprès de la CNIL (cnil.fr).</p>
+<h3>8. Cookies et stockage local</h3>
+<p><b>Indispensables</b> (sans consentement) : « talcomap » (préférences, favoris, récents, domicile, travail, trajets, stockage local, jusqu'à effacement) ; « talcomap-consent » (votre choix, jusqu'à nouvelle version de ces règles) ; session Firebase Authentication (IndexedDB « firebaseLocalStorageDb », tant que vous êtes connecté) ; cache hors ligne de l'application et des tuiles de carte (service worker).</p>
+<p><b>Facultatifs</b> (uniquement si vous cochez la case ci-dessous) : mesure d'audience Google Analytics, cookies « _ga » et « _ga_G-PJBNGP9VG1 », durée maximale de 13 mois. Sans votre accord, aucun cookie de mesure n'est déposé. Vous pouvez changer d'avis dans Réglages → Mentions légales &amp; cookies, et effacer les cookies depuis votre navigateur. Aucun cookie publicitaire n'est utilisé.</p>
+<h3>9. Services tiers</h3>
+<p>Fonds de carte © contributeurs OpenStreetMap (licence ODbL), CyclOSM, OpenTopoMap, CARTO, Esri ; itinéraires OSRM (routing.openstreetmap.de) ; transports Transitous ; recherche Nominatim ; services Overpass ; météo et altitude Open-Meteo ; vols récents OpenSky ; Wikipédia ; Google Firebase. Ces services voient votre adresse IP et appliquent leurs propres politiques.</p>
+<h3>10. Propriété intellectuelle</h3>
+<p>Le code et le design de TalcoMap appartiennent à l'éditeur. Les données cartographiques restent soumises à leurs licences respectives. Vous conservez vos droits sur vos contenus et accordez à l'éditeur le droit de les afficher dans le service.</p>
+<h3>11. Modification et droit applicable</h3>
+<p>Ces règles peuvent évoluer ; en cas de changement important, votre acceptation sera redemandée. Elles sont soumises au droit français ; tout litige relève des tribunaux compétents, sous réserve des droits des consommateurs.</p>
+</div>
+<div class="mfoot"><label class="ck"><input type="checkbox" id="lck"> J'ai lu et j'accepte les mentions légales, les conditions d'utilisation, la politique de confidentialité et la politique de cookies</label><label class="ck"><input type="checkbox" id="lan"> J'autorise la mesure d'audience (Google Analytics), facultatif</label><button class="pri" id="lok" disabled>Continuer</button><button id="lno">Refuser</button></div></div></div>
+<div class="modal" id="accm" hidden role="dialog" aria-modal="true" aria-labelledby="act"><div class="mbox"><h2 id="act">Compte</h2><div class="mscroll" id="acbody"></div><div class="mfoot"><button id="acx">Fermer</button></div></div></div>
+<div class="modal" id="rpm" hidden role="dialog" aria-modal="true"><div class="mbox"><h2>Signaler</h2><div class="mscroll"><p class="mut">Position : GPS si disponible, sinon centre de la carte. Ne signalez que des faits réels et actuels.</p><div id="rpg" class="rpg"></div></div><div class="mfoot"><button id="rpx">Annuler</button></div></div></div>
+<div class="modal" id="svm" hidden role="dialog" aria-modal="true"><div class="mbox"><h2>Enregistrer ce lieu</h2><div class="mscroll"><label>Nom<input id="svn" maxlength="40"></label><p class="mut" style="margin-top:12px">Catégorie</p><div class="chips" id="svc"></div></div><div class="mfoot"><button class="pri" id="svok">Enregistrer</button><button id="svd" style="color:#d93025" hidden>Supprimer ce lieu</button><button id="svx">Annuler</button></div></div></div>
+<div id="navui" hidden>
+<div id="ntop"><div id="nta">⬆</div><div id="ntt"><div id="nti">…</div><div id="ntn"></div></div></div>
+<div id="nspd"><b id="nsv">0</b><small>km/h</small></div><div id="nlim" hidden><b id="nlv"></b></div>
+<div id="nrep" hidden></div>
+<div id="nbar"><div class="nb1"><b id="neta">--:--</b><small>arrivée</small></div><div class="nb1"><b id="nrt">--</b><small>restant</small></div><div class="nb1"><b id="nrd">--</b><small>distance</small></div><button id="nvv" aria-label="Voix">🔊</button><button id="nsm" aria-label="Signaler">🚨</button><button id="nfr" aria-label="Vue libre">🔓</button><button id="nvx" aria-label="Quitter le guidage">✕</button><small id="nattr">© OpenStreetMap contributors</small></div>
+</div>
+<div id="ban" hidden><img class="logo" src="favicon.svg" alt=""><p id="bt"><b>Installer TalcoMap</b><br><span class="mut" id="bs">Accès direct depuis l'écran d'accueil, même hors ligne.</span></p><button class="pri" id="bi">Installer</button><button id="bx" aria-label="Fermer">✕</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/js/index-02-01.js"></script>
+<script src="js/js/index-02-02.js"></script>
+<script src="js/js/index-02-03.js"></script>
+<script src="js/index-03.js"></script>
+<script src="js/index-04.js"></script>
+<script src="js/index-05.js"></script>
+<script src="js/index-06.js"></script>
+<script src="js/index-07.js"></script>
+<script src="js/index-08.js"></script>
+<script src="js/index-09.js"></script>
+<script src="js/index-10.js"></script>
+<script src="js/index-11.js"></script>
+<script src="js/index-12.js"></script>
+<script src="js/index-13.js"></script>
+<script src="js/index-14.js"></script>
+<script src="js/index-15.js"></script>
+<script src="js/index-16.js"></script>
+<script src="js/index-17.js"></script>
+<script src="js/index-18.js"></script>
+<script src="js/index-19.js"></script>
+<script src="js/index-20.js"></script>
+<script src="js/index-21.js"></script>
+<script src="js/index-22.js"></script>
+</body></html>

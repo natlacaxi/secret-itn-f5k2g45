@@ -1,0 +1,45 @@
+@media(max-width:640px){
+  .hide-s{display:none}
+  .ticker{display:none}
+  .logo svg{width:32px;height:32px}.logo b{font-size:1.1rem}
+  select.ctl{max-width:56px;padding:0 2px 0 6px;text-overflow:clip}
+  .top{gap:6px}.ctl{padding:0 8px;min-width:40px}
+  .logo{gap:7px}.logo b{font-size:1rem;letter-spacing:-.4px}
+  header{padding-top:calc(8px + env(safe-area-inset-top))}
+  nav{padding:8px 0}
+  .card.hero{flex-direction:column;min-height:0}
+  .card.hero .im{aspect-ratio:16/9;flex:none}
+  .card.hero h2{font-size:1.3rem}.card.hero .body{padding:14px}
+  #grid{grid-template-columns:1fr;gap:12px}
+  body[data-view=mag] #grid{grid-template-columns:1fr}
+  body[data-view=list] .card .im{width:112px}
+  body[data-view=list] .card h2{font-size:.95rem}
+  .st{font-size:12.5px;padding:5px 9px}
+  .layout{padding-top:8px}
+  #drawer .sh .ct{padding:16px 16px 28px}.sh h2{font-size:1.3rem}
+  .btn{flex:1;justify-content:center}
+}
+@media(min-width:1100px) and (max-width:1399px){aside{display:flex}.layout{grid-template-columns:minmax(0,1fr) 300px}}
+@media(min-width:1800px){.wrap,.layout,.strip{max-width:1760px}#grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.layout{grid-template-columns:minmax(0,1fr) 380px}}
+@media(max-height:480px) and (orientation:landscape){.ticker{display:none}header{position:relative}}
+/* --- anti-débordement texte (mobile) --- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+h1,h2,h3,h4,p,li,blockquote,figcaption,.meta,.src,.by,.note,.tag,.chip,.row b,.row small,.city b,.empty,#status{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.card h2,.card p,.sh h2,.sh p,.rd h1,.rd .bd{hyphens:auto;-webkit-hyphens:auto}
+.card,.body,.sh .ct,.rd,.row div,.layout>main,#feed,#grid>*{min-width:0}
+.sh,.sh .ct,.rd{max-width:100%;overflow-x:hidden}
+.rd .bd pre{white-space:pre-wrap;word-break:break-word}
+.rd .bd *{max-width:100%}
+.rd .bd iframe,.rd .bd video{max-width:100%}
+.btn{white-space:nowrap;padding:0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){
+  .sh .acts .btn{flex:1 1 calc(50% - 8px);min-width:0;padding:0 10px;font-size:14px}
+  .sh h2{font-size:1.25rem;line-height:1.25}
+  .rd{padding:6px 16px 36px}.rd h1{font-size:1.4rem}
+  .card h2{font-size:.98rem}
+  .meta{gap:5px 7px}
+  #status{gap:6px 10px}
+  .wg{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

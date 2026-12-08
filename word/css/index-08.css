@@ -1,0 +1,31 @@
+.hero .g{background:linear-gradient(100deg,#a78bfa,#f0abfc,#818cf8,#a78bfa);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 22px rgba(167,139,250,.5))}
+h1 span{filter:drop-shadow(0 0 12px rgba(167,139,250,.55))}
+@keyframes flow{to{background-position:260% 0}}
+/* boutons : lueur, balayage de brillance, ondulation */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn.pri{background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 26px var(--glow);animation:glowp 3.2s ease-in-out infinite}
+@keyframes glowp{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 38px var(--glow),0 0 0 4px rgba(167,139,250,.12)}}
+.btn.pri::after,.seg .thumb::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;transform:translateX(-130%);transition:transform .9s var(--ease);
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%)}
+.btn.pri:hover::after{transform:translateX(130%)}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%);transform:scale(0);animation:rip .7s var(--ease) forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.btn:hover{box-shadow:0 0 22px -4px var(--glow)}
+/* barre du bas : halo violet + brillance pendant le glissement */
+.seg{background:linear-gradient(160deg,#1f1442,#130c28);border:1px solid rgba(167,139,250,.3);box-shadow:0 14px 44px rgba(0,0,0,.6),0 0 46px -6px var(--glow),inset 0 1px 0 rgba(255,255,255,.1)}
+.seg .thumb{overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 26px var(--glow),0 0 24px var(--glow)}
+.seg .thumb::after{z-index:0;transform:translateX(-60%);opacity:0;transition:opacity .3s}
+.seg.drag .thumb::after{opacity:1;animation:sheen 1s ease-in-out infinite}
+@keyframes sheen{to{transform:translateX(60%)}}
+.seg button[aria-selected="true"] svg{filter:drop-shadow(0 0 8px rgba(255,255,255,.7))}
+/* champs, interrupteurs, curseurs, puces */
+input[type=text]:focus,input[type=search]:focus,textarea:focus,select:focus{border-color:var(--a2);box-shadow:0 0 0 3px var(--glow),0 0 36px -4px var(--glow)}
+.chk input:checked{box-shadow:0 0 16px var(--glow)}
+input[type=range]::-webkit-slider-thumb{box-shadow:0 3px 10px rgba(0,0,0,.5),0 0 16px var(--glow)}
+.cat.on{box-shadow:0 4px 18px var(--glow)}
+.it:hover{box-shadow:0 8px 26px -6px var(--c);border-color:var(--c)}
+.mseg .mt{box-shadow:0 4px 16px var(--glow)}
+.badge{box-shadow:0 0 14px -2px rgba(52,211,153,.4)}
+.toast{box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 40px -6px var(--glow)}
+.panel.slide{animation:slideR .55s var(--ease) both}
+@keyframes slideR{from{opacity:0;transform:translateX(40px) scale(.985);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}

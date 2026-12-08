@@ -1,0 +1,45 @@
+.prof{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.prof-actions{display:flex;gap:8px;flex-wrap:wrap}
+.avatar.big{width:84px;height:84px;font-size:2rem}
+.srow{display:flex;flex-direction:column;gap:6px}
+.shead{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem}
+.shead b{color:var(--accent)}
+.seg{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgb(var(--surf-rgb) / .5)}
+.seg button{flex:1;padding:10px;border-radius:999px;font-weight:700;font-size:.9rem}
+.seg button.on{background:var(--accent);color:#fff}
+.swatches .pick{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:conic-gradient(red,yellow,lime,aqua,blue,magenta,red);color:#fff;cursor:pointer}
+.swatches .pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.toast{position:fixed;z-index:60;left:50%;bottom:calc(var(--dock-h) + 16px);translate:-50% 0;max-width:calc(100% - 32px);padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;
+  background:rgb(var(--surf-rgb) / .92);backdrop-filter:blur(16px);box-shadow:var(--edge),0 12px 30px -10px rgba(0,0,0,.5);animation:rise .3s ease;transition:opacity .3s}
+.toast.out{opacity:0}
+#toasts{position:fixed;inset:0;pointer-events:none;z-index:60}
+/* ---- Tablette / bureau : la barre flotte, les vues lui laissent la place ---- */
+@media (min-width:761px){
+  #app{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + var(--dock-h))}
+}
+@media (max-width:1000px){#community{grid-template-columns:minmax(0,1fr) 300px}}
+/* ---- Téléphone ---- */
+@media (max-width:760px){
+  :root{--dock-h:88px}
+  #dock{left:14px;right:14px;translate:0 0;width:auto}
+  #dock button{flex:1;width:auto}
+  #community{display:block;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);gap:0}
+  .cpane{height:100%;border-radius:0;box-shadow:none}
+  #cChat{display:none}
+  #community.chatting #cChat{display:flex}
+  #community.chatting #cList{display:none}
+  #cList .fab{display:grid;bottom:calc(var(--dock-h) + 12px)}
+  #cNewBtn{display:none}
+  #app .fab{bottom:calc(var(--dock-h) + 12px)}
+  .list{padding-bottom:calc(var(--dock-h) + 90px)}
+  body:has(#app.editing) #dock,body:has(#community.chatting) #dock{translate:0 190%}
+  .toast{bottom:calc(var(--dock-h) + 10px)}
+  .composer{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .empty{display:none}
+}
+@media (min-width:761px){.cpane .empty{display:flex}}
+/* ---- Barre : glisser sous le doigt ---- */
+#dock.drag #dockLens{transition:scale .3s cubic-bezier(.3,1.6,.4,1);scale:1.16 1.14;background:rgb(255 255 255 / .46)}
+#dock.drag button.hot{color:var(--accent);opacity:1}
+#dock.drag button[aria-selected="true"]:not(.hot){color:var(--ink);opacity:.72}
+/* ---- Position de la liste sur ordinateur / tablette large (réglable dans Settings) ---- */

@@ -1,0 +1,13 @@
+async function nearStops(c){const out=[];
+try{const j=await tj(`v1/reverse-geocode?place=${c.lat},${c.lon}&type=STOP&numResults=15`);(j||[]).filter(x=>x.id&&x.name).forEach(x=>out.push({id:x.id,name:x.name,lat:x.lat,lon:x.lon,modes:x.modes||[]}))}catch(e){}
+if(!out.length){let j=null;const q=`[out:json][timeout:20];(nwr[highway=bus_stop](around:500,${c.lat},${c.lon});nwr[railway~"^(tram_stop|station|halt)$"](around:800,${c.lat},${c.lon}););out center 80;`;
+for(const u of OV){try{const rs=await fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});if(rs.ok){j=await rs.json();break}}catch(e){}}
+(j?.elements||[]).forEach(x=>{const la=x.lat??x.center?.lat,lo=x.lon??x.center?.lon,n=x.tags?.name;if(la&&n&&!out.some(o=>o.name===n&&L.latLng(o.lat,o.lon).distanceTo([la,lo])<200))out.push({name:n,lat:la,lon:lo,modes:[],ic:x.tags.highway==='bus_stop'?'BUS':x.tags.railway==='tram_stop'?'TRAM':'RAIL'})})}
+return out.map(o=>({...o,d:L.latLng(c.lat,c.lon).distanceTo([o.lat,o.lon])})).sort((a,b)=>a.d-b.d).slice(0,15)}
+async function stopId(s){if(s.id)return s.id;const j=await tj(`v1/geocode?text=${encodeURIComponent(s.name)}&type=STOP&numResults=8&place=${s.lat},${s.lon}`),p=L.latLng(s.lat,s.lon),m=(j||[]).filter(x=>x.id).sort((a,b)=>p.distanceTo([a.lat,a.lon])-p.distanceTo([b.lat,b.lon]))[0];if(!m||p.distanceTo([m.lat,m.lon])>700)throw new Error('arrêt introuvable');s.id=m.id;return m.id}
+function tList(list,title){tStop=null;clearInterval(tTimer);$('#tl').innerHTML=`<h3>${esc(title)}</h3>`+(list.length?list.map((s,i)=>`<button class="item" data-i="${i}"><b>${te(s.ic||(s.modes&&s.modes[0])||'BUS')} ${esc(s.name)}</b><small>${fd(s.d)}</small></button>`).join(''):'<p class="mut">Aucun arrêt trouvé ici.</p>');$('#tl').onclick=e=>{const b=e.target.closest('.item');b&&showStop(list[b.dataset.i])}}
+async function openTransit(p){tab('transit');$('#tl').innerHTML='<div class="load"></div>';const l=await nearStops(p);tList(l,'Arrêts près de '+(p.name||'ce lieu'));if(l.length)showStop(l[0])}
+async function showStop(s,keep){tStop=s;clearInterval(tTimer);if(!keep){tFilter='Tous';$('#tl').innerHTML='<div class="load"></div>'}
+try{const id=await stopId(s),j=await tj(`v5/stoptimes?stopId=${encodeURIComponent(id)}&n=40&radius=120&arriveBy=${!!tArr}`);if(tStop!==s)return;tData=j.stopTimes||[];s.name=j.place?.name||s.name;drawStop()}
+catch(e){$('#tl').innerHTML=`<p class="mut">Horaires indisponibles pour cet arrêt (${esc(e.message||'réseau')}).</p><button id="tBack">← Retour</button>`;$('#tBack').onclick=()=>$('#tNear').click()}
+tTimer=setInterval(()=>{if(!$('#t-transit').hidden&&tStop===s)showStop(s,1);else clearInterval(tTimer)},30000)}
